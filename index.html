@@ -113,7 +113,7 @@ return '<div class="hero"><div class="wrap"><span class="tag">Одеса · ри
 '<section id="contacts" class="last"><div class="wrap ct"><div class="ci"><div class="eb">Контакти</div><h2>Наші дані</h2><div><small>Телефон</small><a class="ph" href="tel:'+TEL+'">'+PHONE+'</a></div><div><small>Адреса</small>'+ADDR+'</div><div><small>Ми в месенджерах</small><div class="soc"><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a><a href="viber://chat?number='+encodeURIComponent(TEL)+'">Viber</a><a href="https://www.tiktok.com/@inverter_house7777" target="_blank" rel="noopener">TikTok</a><a href="https://www.olx.ua/" target="_blank" rel="noopener">OLX</a></div></div></div><div class="map">'+mapSvg()+'<div class="c"><span class="mut">Ми на мапі</span><a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">Відкрити в Google Maps</a></div></div></div></section>'}
 function detail(p){var raw=p;if(token)p=mark(p);
 var rows=p.s.map(function(r){return '<tr><td class="mut">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
-var fs=p.f.map(function(x){return '<li>'+x+'</li>'}).join('');
+var fs=p.f.filter(Boolean).map(function(x){return '<li>'+x+'</li>'}).join('');
 var lt=p.l?'<h2 class="sh">Опис</h2><div class="lt">'+p.l.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>':'';
 var yt="https://www.youtube.com/results?search_query="+encodeURIComponent(raw.q||raw.n+" огляд інвертора");
 return '<div class="wrap"><a class="back" href="#catalog">← Назад до каталогу</a><div class="dt"><div class="card" style="cursor:default">'+(p.hit?RIB:'')+'<div class="pic">'+pic(p)+'</div></div><div><div class="eb">'+p.m+'</div><h1 class="dh">'+p.n+'</h1><div style="margin:18px 0">'+price(raw,p.p)+'</div><p class="mut">'+p.t+'</p><div class="chips"><span>Гарантія '+W+'</span><span>Ринок 7-км, Одеса</span></div><a class="btn" href="tel:'+TEL+'">Замовити: '+PHONE+'</a></div></div>'+lt+'<h2 class="sh">Характеристики</h2><div class="spec"><table>'+rows+'</table></div><h2 class="sh">Переваги</h2><ul class="feat">'+fs+'</ul><h2 class="sh">Відеоогляд</h2><div class="vid"><span class="mut">Подивіться огляд цієї моделі на YouTube.</span><a class="btn o" target="_blank" rel="noopener" href="'+yt+'">▶ Дивитись огляд</a></div><p style="margin:40px 0 70px"><a class="back" href="#catalog">← Інші моделі</a></p></div>'}
@@ -140,7 +140,7 @@ function build(){
 function E(id,k,v){return'<x-p data-p="'+id+'|'+k+'">'+v+'</x-p>'}
 function mark(p){var q=Object.assign({},p);['n','p','m','t'].forEach(function(k){q[k]=E(p.id,k,p[k])});
  q.s=p.s.map(function(r,i){return[E(p.id,'s.'+i+'.0',r[0]),E(p.id,'s.'+i+'.1',r[1])]});
- ['f','l'].forEach(function(k){if(p[k])q[k]=p[k].map(function(x,i){return E(p.id,k+'.'+i,x)})});return q}
+ ['f','l'].forEach(function(k){if(p[k])q[k]=p[k].map(function(x,i){return x&&x.trim()?E(p.id,k+'.'+i,x):''})});return q}
 function price(p,h){return(p.old?'<s style="font-size:14px;color:var(--mut)">'+(token?E(p.id,'old',p.old):p.old)+'</s> ':'')+'<span class="price">'+h+'</span>'}
 function texts(){
  var w=document.createTreeWalker(document.body,4),a=[],n;while(n=w.nextNode())a.push(n);
@@ -155,6 +155,8 @@ function wrap(n,type,key){var x=document.createElement('x-e');x.dataset.type=typ
 function btn(a,id,label){return'<button data-a="'+a+'" data-id="'+id+'">'+label+'</button>'}
 function tools(){
  if(!token)return;
+ var ul=document.querySelector('#app .feat'),cur=location.hash.slice(1);
+ if(ul){var f=document.createElement('div');f.className='tools';f.innerHTML=btn('feat',cur,'+ Додати перевагу');ul.parentNode.insertBefore(f,ul.nextSibling)}
  document.querySelectorAll('#app .card').forEach(function(c){
   var id=(c.getAttribute('href')||location.hash).slice(1),p=P.filter(function(x){return x.id===id})[0];if(!p)return;
   var d=document.createElement('div');d.className='tools';
@@ -168,6 +170,7 @@ document.addEventListener('click',function(e){
  if(!token||e.target.closest('#bar,#login'))return;
  var b=e.target.closest('.tools button');
  if(b){e.preventDefault();var id=b.dataset.id,a=b.dataset.a,p=P.filter(function(x){return x.id===id})[0];
+  if(a==='feat'){var n=p.f.length;set(id,'f.'+n,'Нова перевага');draw();return}
   if(a==='open'){location.hash=id;return}
   if(a==='photo'){photo(id);return}
   if(a==='add'){O.add.push('new-'+Date.now());dirty=true}
@@ -179,6 +182,7 @@ document.addEventListener('click',function(e){
  if(l&&l.closest('.soc')){e.preventDefault();var h=l.dataset.orig,u=prompt('Посилання',l.getAttribute('href'));if(u&&/^(https:|viber:)/.test(u)){O.links[h]=u;dirty=true;draw()}return}
  if(!x)return;e.preventDefault();
  x.contentEditable='plaintext-only';x.focus()},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest&&e.target.closest('x-e,x-p')){e.preventDefault();e.target.blur()}});
 document.addEventListener('input',function(e){
  var x=e.target.closest&&e.target.closest('x-e,x-p');if(!x)return;var v=x.textContent;dirty=true;
  if(x.dataset.p){var a=x.dataset.p.split('|');set(a[0],a[1],v)}
