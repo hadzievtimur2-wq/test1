@@ -71,6 +71,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 #bar button,.tools button,#login button{font:600 14px system-ui;padding:8px 12px;border-radius:9px;border:1px solid #4a78d0;background:#fff;color:#1f2f46;cursor:pointer}
 .tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px;position:relative;z-index:4}
 #login{position:fixed;inset:0;z-index:60;background:#1f2f46cc;display:grid;place-items:center;padding:20px}#login form{background:#fff;padding:24px;border-radius:18px;display:grid;gap:12px;width:min(320px,100%)}#login input{font-size:16px;padding:10px;border:1px solid #d9e2ee;border-radius:9px}
+.pic{position:relative}.tools.ph{position:absolute;left:0;right:0;bottom:0;justify-content:center}
 </style>
 
 
@@ -160,8 +161,9 @@ function tools(){
  document.querySelectorAll('#app .card').forEach(function(c){
   var id=(c.getAttribute('href')||location.hash).slice(1),p=P.filter(function(x){return x.id===id})[0];if(!p)return;
   var d=document.createElement('div');d.className='tools';
-  d.innerHTML=btn('open',id,'Відкрити')+btn('photo',id,'Фото')+btn('sale',id,p.old||p.promo?'Прибрати акцію':'Акція')+btn('hit',id,p.hit?'Не хіт':'Хіт')+btn('del',id,'Видалити');
-  c.appendChild(d)});
+  d.innerHTML=btn('open',id,'Відкрити')+btn('sale',id,p.old||p.promo?'Прибрати акцію':'Акція')+btn('hit',id,p.hit?'Не хіт':'Хіт')+btn('del',id,'Видалити');
+  c.appendChild(d);
+  var box=c.querySelector('.pic');if(box){var h=document.createElement('div');h.className='tools ph';h.innerHTML=btn('photo',id,'📷 Змінити фото');box.appendChild(h)}});
  document.querySelectorAll('#catalog .wrap').forEach(function(w){var d=document.createElement('div');d.className='tools';d.innerHTML=btn('add','','+ Додати товар');w.appendChild(d)})}
 function draw(){var y=window.scrollY;build();route(true);window.scrollTo(0,y)}
 function set(id,k,v){(O.p[id]=O.p[id]||{})[k]=v;dirty=true}
