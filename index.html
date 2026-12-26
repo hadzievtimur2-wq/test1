@@ -73,6 +73,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 #login{position:fixed;inset:0;z-index:60;background:#1f2f46cc;display:grid;place-items:center;padding:20px}#login form{background:#fff;padding:24px;border-radius:18px;display:grid;gap:12px;width:min(320px,100%)}#login input{font-size:16px;padding:10px;border:1px solid #d9e2ee;border-radius:9px}
 .pic{position:relative}.tools.ph{position:absolute;left:0;right:0;bottom:0;justify-content:center}
 .tools.kill{position:absolute;top:0;right:0;padding:8px;z-index:6}.tools.kill button,.tools.ax button{color:#c62828;border-color:#c62828}.tools.ax{display:inline-flex;margin-left:auto;padding:0}
+.spec .tools.ax{float:right;margin-left:10px}
 </style>
 
 
@@ -164,6 +165,7 @@ function about(){
 function tools(){
  if(!token)return;
  var ul=document.querySelector('#app .feat'),cur=location.hash.slice(1);
+ [].forEach.call(document.querySelectorAll('#app .feat li, #app .spec tr'),function(r){if(!r.querySelector('x-p'))return;var d=document.createElement('span');d.className='tools ax';d.innerHTML=btn('rm','','✕');(r.tagName==='TR'?r.lastElementChild:r).appendChild(d)});
  function bar1(after,html){var d=document.createElement('div');d.className='tools';d.innerHTML=html;after.parentNode.insertBefore(d,after.nextSibling)}
  var sp=document.querySelector('#app .spec'),vd=document.querySelector('#app .vid');
  if(ul&&sp)bar1(sp,btn('spec',cur,'+ Додати характеристику'));
@@ -187,6 +189,7 @@ document.addEventListener('click',function(e){
  if(!token||e.target.closest('#bar,#login'))return;
  var b=e.target.closest('.tools button');
  if(b){e.preventDefault();var id=b.dataset.id,a=b.dataset.a,p=P.filter(function(x){return x.id===id})[0];
+  if(a==='rm'){if(!confirm('Видалити?'))return;[].forEach.call(b.closest('li,tr').querySelectorAll('x-p'),function(x){var k=x.dataset.p.split('|');set(k[0],k[1],'')});draw();return}
   if(a==='aadd'){set('about',Object.keys(O.p.about||{}).length,'Новий пункт');draw();return}
   if(a==='adel'){var li=b.closest('li');if(!confirm('Видалити пункт?'))return;if(li.dataset.i!==undefined)set('about',li.dataset.i,'');else{O.t[li.dataset.key]='';dirty=true}draw();return}
   if(a==='spec'){var m=p.s.length;set(id,'s.'+m+'.0','Назва');set(id,'s.'+m+'.1','Значення');draw();return}
