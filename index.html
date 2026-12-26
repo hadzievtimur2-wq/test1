@@ -72,6 +72,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px;position:relative;z-index:4}
 #login{position:fixed;inset:0;z-index:60;background:#1f2f46cc;display:grid;place-items:center;padding:20px}#login form{background:#fff;padding:24px;border-radius:18px;display:grid;gap:12px;width:min(320px,100%)}#login input{font-size:16px;padding:10px;border:1px solid #d9e2ee;border-radius:9px}
 .pic{position:relative}.tools.ph{position:absolute;left:0;right:0;bottom:0;justify-content:center}
+.tools.kill{position:absolute;top:0;right:0;padding:8px;z-index:6}.tools.kill button,.tools.ax button{color:#c62828;border-color:#c62828}.tools.ax{display:inline-flex;margin-left:auto;padding:0}
 </style>
 
 
@@ -154,6 +155,12 @@ function texts(){
   if(token)wrap(n,'t',key)})}
 function wrap(n,type,key){var x=document.createElement('x-e');x.dataset.type=type;x.dataset.key=key||'';n.parentNode.insertBefore(x,n);x.appendChild(n)}
 function btn(a,id,label){return'<button data-a="'+a+'" data-id="'+id+'">'+label+'</button>'}
+function about(){
+ var ul=document.querySelector('#app .ck');if(!ul)return;
+ function cross(li){if(!token)return;var d=document.createElement('span');d.className='tools ax';d.innerHTML=btn('adel','','✕');li.appendChild(d)}
+ [].forEach.call(ul.querySelectorAll('li'),function(li){var k=li.textContent.trim();li.dataset.key=k;if(O.t[k]!==undefined&&!O.t[k].trim())li.remove();else cross(li)});
+ var a=O.p.about||{};Object.keys(a).forEach(function(i){if(!a[i].trim())return;var li=document.createElement('li');li.dataset.i=i;if(token){var x=document.createElement('x-p');x.dataset.p='about|'+i;x.textContent=a[i];li.appendChild(x)}else li.textContent=a[i];ul.appendChild(li);cross(li)});
+ if(token){var d=document.createElement('div');d.className='tools';d.innerHTML=btn('aadd','','+ Додати пункт');var box=document.createElement('div');ul.parentNode.insertBefore(box,ul);box.appendChild(ul);box.appendChild(d)}}
 function tools(){
  if(!token)return;
  var ul=document.querySelector('#app .feat'),cur=location.hash.slice(1);
@@ -166,8 +173,9 @@ function tools(){
  document.querySelectorAll('#app .card').forEach(function(c){
   var id=(c.getAttribute('href')||location.hash).slice(1),p=P.filter(function(x){return x.id===id})[0];if(!p)return;
   var d=document.createElement('div');d.className='tools';
-  d.innerHTML=btn('open',id,'Відкрити')+btn('sale',id,p.old||p.promo?'Прибрати акцію':'Акція')+btn('hit',id,p.hit?'Не хіт':'Хіт')+btn('del',id,'Видалити');
+  d.innerHTML=btn('open',id,'Відкрити')+btn('sale',id,p.old||p.promo?'Прибрати акцію':'Акція')+btn('hit',id,p.hit?'Не хіт':'Хіт');
   c.appendChild(d);
+  var k=document.createElement('div');k.className='tools kill';k.innerHTML=btn('del',id,'✕');c.appendChild(k);
   var box=c.querySelector('.pic');if(box){var h=document.createElement('div');h.className='tools ph';h.innerHTML=btn('photo',id,'📷 Змінити фото');box.appendChild(h)}});
  document.querySelectorAll('#catalog .wrap').forEach(function(w){var d=document.createElement('div');d.className='tools';d.innerHTML=btn('add','','+ Додати товар');w.appendChild(d)})}
 function draw(){var y=window.scrollY;build();route(true);window.scrollTo(0,y)}
@@ -179,6 +187,8 @@ document.addEventListener('click',function(e){
  if(!token||e.target.closest('#bar,#login'))return;
  var b=e.target.closest('.tools button');
  if(b){e.preventDefault();var id=b.dataset.id,a=b.dataset.a,p=P.filter(function(x){return x.id===id})[0];
+  if(a==='aadd'){set('about',Object.keys(O.p.about||{}).length,'Новий пункт');draw();return}
+  if(a==='adel'){var li=b.closest('li');if(!confirm('Видалити пункт?'))return;if(li.dataset.i!==undefined)set('about',li.dataset.i,'');else{O.t[li.dataset.key]='';dirty=true}draw();return}
   if(a==='spec'){var m=p.s.length;set(id,'s.'+m+'.0','Назва');set(id,'s.'+m+'.1','Значення');draw();return}
   if(a==='yt'){var v=prompt('Посилання на відео YouTube (порожньо = пошук)',p.yt||'');if(v===null)return;v=link(v);if(v&&!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(v)){alert('Це не посилання на YouTube');return}set(id,'yt',v);draw();return}
   if(a==='link'){social(id);return}
@@ -214,7 +224,7 @@ function bar(){
  d.innerHTML='<span>Натисніть на текст, щоб змінити</span><button>Зберегти</button><button>Головна</button><button>Вийти</button>';
  document.body.appendChild(d);var b=d.querySelectorAll('button');b[0].onclick=save;b[1].onclick=function(){location.hash='catalog'};b[2].onclick=function(){if(dirty&&!confirm('Вийти без збереження?'))return;dirty=false;location.hash='';location.reload()}}
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
-var draw0=route;route=function(keep){draw0(keep);document.querySelectorAll('.soc a').forEach(function(a){a.dataset.orig=a.dataset.orig||a.getAttribute('href');if(O.links[a.dataset.orig])a.setAttribute('href',O.links[a.dataset.orig])});tools();texts();if(location.hash==='#admin'&&!token)login()};
+var draw0=route;route=function(keep){draw0(keep);document.querySelectorAll('.soc a').forEach(function(a){a.dataset.orig=a.dataset.orig||a.getAttribute('href');if(O.links[a.dataset.orig])a.setAttribute('href',O.links[a.dataset.orig])});about();tools();texts();if(location.hash==='#admin'&&!token)login()};
 window.addEventListener("hashchange",function(){route()});build();route();
 api('/rest/v1/site?id=eq.1&select=data').then(function(r){if(r&&r[0]){O=Object.assign(O,r[0].data);draw()}}).catch(function(){});
 </script>
