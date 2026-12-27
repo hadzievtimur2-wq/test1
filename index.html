@@ -169,9 +169,11 @@ function about(){
 function blockIds(){return (O.blocks||[]).filter(function(id){return O.del.indexOf(id)<0})}
 function blocks(list){return blockIds().map(function(id){
  var o=O.p[id]||{},items=list.filter(function(p){return p.blk===id});
- if(!token&&!items.length)return '';
- function t(k){var v=esc(o[k]||'');return token?E(id,k,v):v}
- return '<div class="blk" data-blk="'+id+'">'+(token?'<div class="tools">'+btn('bdel',id,'✕ Видалити блок')+'</div>':'')+'<div class="eb">'+t('eb')+'</div><h2>'+t('h')+'</h2><p class="lead">'+t('d')+'</p><div class="grid">'+items.map(card).join('')+'</div>'+(token?'<div class="tools">'+btn('badd',id,'+ Додати товар у цей блок')+'</div>':'')+'</div>'}).join('')}
+ var D={eb:'Новий розділ',h:'Назва блоку',d:'Опис блоку'};
+ function t(k){var v=esc(o[k]||'');return token?E(id,k,v):v.trim()===D[k]?'':v.trim()}
+ function w(a,k,z){var v=t(k);return v?a+v+z:''}
+ if(!token&&!items.length&&!t('h')&&!t('d')&&!t('eb'))return '';
+ return '<div class="blk" data-blk="'+id+'">'+(token?'<div class="tools">'+btn('bdel',id,'✕ Видалити блок')+'</div>':'')+w('<div class="eb">','eb','</div>')+w('<h2>','h','</h2>')+w('<p class="lead">','d','</p>')+'<div class="grid">'+items.map(card).join('')+'</div>'+(token?'<div class="tools">'+btn('badd',id,'+ Додати товар у цей блок')+'</div>':'')+'</div>'}).join('')}
 function blockName(id){var h=document.querySelector('.blk[data-blk="'+id+'"] h2');return h?h.textContent.trim():id}
 function tools(){
  if(!token)return;
