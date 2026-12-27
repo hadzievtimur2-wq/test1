@@ -74,6 +74,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .pic{position:relative}.tools.ph{position:absolute;left:0;right:0;bottom:0;justify-content:center}
 .tools.kill{position:absolute;top:0;right:0;padding:8px;z-index:6}.tools.kill button,.tools.ax button{color:#c62828;border-color:#c62828}.tools.ax{display:inline-flex;margin-left:auto;padding:0}
 .spec .tools.ax{float:right;margin-left:10px}
+.blk{margin-top:64px}.blk .grid{margin-bottom:8px}
+
+@media(max-width:699.98px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:559.98px){.grid,.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}.grid .card{display:flex;flex-direction:column;border-radius:16px}.grid .card:not(.hit) .pic{padding:8px}.grid .card.hit{box-shadow:0 0 0 3px #5b8bde1f,0 10px 26px #4a78d02e}.grid .card .in{padding:12px;display:flex;flex-direction:column;flex:1}.grid .card .mt{font-size:10px;line-height:1.4;letter-spacing:.03em}.grid .card h3{font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}.grid .card .row{margin-top:auto;padding-top:10px;flex-direction:column;align-items:flex-start;gap:4px}.grid .card .price,.grid .card.hit .price{font-size:15px;line-height:1.3}.grid .card .more{font-size:13px}.grid .card .rib{top:8px;left:8px;font-size:10px;padding:4px 9px}}
 </style>
 
 
@@ -112,7 +116,7 @@ var q=encodeURIComponent(ADDR),hits=P.filter(function(p){return p.hit}),rest=P.f
 return '<div class="hero"><div class="wrap"><span class="tag">Одеса · ринок 7-км</span><h1>Найдешевші <span>інвертори</span> в Одесі</h1><p>Безперебійне живлення для квартири, будинку та бізнесу. Великий вибір в наявності, консультація та допомога з підбором.</p><div class="cta"><a class="btn" href="#catalog">Дивитись каталог</a><a class="btn o" href="tel:'+TEL+'">Подзвонити</a></div><div class="stats"><div><b>5 років</b><span>гарантії на інвертори</span></div><div><b>'+P.length+'</b><span>моделей в наявності</span></div><div><b>№1</b><span>за ціною в Одесі</span></div></div></div></div>'+
 '<div class="wrap"><div class="perks"><div><small>01</small><h3>Найнижчі ціни</h3><p>Тримаємо найнижчі ціни на інвертори в Одесі.</p></div><div><small>02</small><h3>Гарантія 5 років</h3><p>На всі інвертори в нашому каталозі.</p></div><div><small>03</small><h3>Допомога з підбором</h3><p>Підберемо модель під ваше навантаження.</p></div></div></div>'+
 '<section id="about"><div class="wrap ab"><div><div class="eb">Про нас</div><h2>Інвертори на ринку 7-км</h2><p class="lead">Ми продаємо інвертори на ринку 7-км і тримаємо найнижчі ціни в Одесі. Підберемо модель під ваше навантаження, допоможемо з акумуляторами та підключенням.</p></div><ul class="ck"><li>Підбір моделі під ваше навантаження</li><li>Допомога з акумуляторами та панелями</li><li>Допомога з підключенням</li><li>Швидкий підбір і видача</li></ul></div></section>'+
-'<section id="catalog"><div class="wrap"><div class="eb">Каталог</div><h2>🔥 Хіт сезону</h2><p class="lead">Найпопулярніші інвертори цього сезону. Натисніть на картку, щоб побачити повний опис і відеоогляд.</p><div class="grid two">'+hits.map(card).join('')+'</div><div class="eb">Системи зберігання енергії</div><h2>Novatech All-in-One</h2><p class="lead">Інвертор, акумулятор і сонячний контролер в одному корпусі. Підключив і працює.</p><div class="grid">'+rest.map(card).join('')+'</div></div></section>'+
+'<section id="catalog"><div class="wrap"><div class="eb">Каталог</div><h2>🔥 Хіт сезону</h2><p class="lead">Найпопулярніші інвертори цього сезону. Натисніть на картку, щоб побачити повний опис і відеоогляд.</p><div class="grid two">'+hits.map(card).join('')+'</div><div class="eb">Системи зберігання енергії</div><h2>Novatech All-in-One</h2><p class="lead">Інвертор, акумулятор і сонячний контролер в одному корпусі. Підключив і працює.</p><div class="grid">'+rest.filter(function(p){return blockIds().indexOf(p.blk)<0}).map(card).join('')+'</div>'+blocks(rest)+'</div></section>'+
 '<section id="contacts" class="last"><div class="wrap ct"><div class="ci"><div class="eb">Контакти</div><h2>Наші дані</h2><div><small>Телефон</small><a class="ph" href="tel:'+TEL+'">'+PHONE+'</a></div><div><small>Адреса</small>'+ADDR+'</div><div><small>Ми в месенджерах</small><div class="soc"><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a><a href="viber://chat?number='+encodeURIComponent(TEL)+'">Viber</a><a href="https://www.tiktok.com/@inverter_house7777" target="_blank" rel="noopener">TikTok</a><a href="https://www.olx.ua/" target="_blank" rel="noopener">OLX</a></div></div></div><div class="map">'+mapSvg()+'<div class="c"><span class="mut">Ми на мапі</span><a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">Відкрити в Google Maps</a></div></div></div></section>'}
 function detail(p){var raw=p;if(token)p=mark(p);
 var rows=p.s.filter(function(r){return r&&(r[0]||r[1])}).map(function(r){return '<tr><td class="mut">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
@@ -162,6 +166,13 @@ function about(){
  [].forEach.call(ul.querySelectorAll('li'),function(li){var k=li.textContent.trim();li.dataset.key=k;if(O.t[k]!==undefined&&!O.t[k].trim())li.remove();else cross(li)});
  var a=O.p.about||{};Object.keys(a).forEach(function(i){if(!a[i].trim())return;var li=document.createElement('li');li.dataset.i=i;if(token){var x=document.createElement('x-p');x.dataset.p='about|'+i;x.textContent=a[i];li.appendChild(x)}else li.textContent=a[i];ul.appendChild(li);cross(li)});
  if(token){var d=document.createElement('div');d.className='tools';d.innerHTML=btn('aadd','','+ Додати пункт');var box=document.createElement('div');ul.parentNode.insertBefore(box,ul);box.appendChild(ul);box.appendChild(d)}}
+function blockIds(){return (O.blocks||[]).filter(function(id){return O.del.indexOf(id)<0})}
+function blocks(list){return blockIds().map(function(id){
+ var o=O.p[id]||{},items=list.filter(function(p){return p.blk===id});
+ if(!token&&!items.length)return '';
+ function t(k){var v=esc(o[k]||'');return token?E(id,k,v):v}
+ return '<div class="blk" data-blk="'+id+'">'+(token?'<div class="tools">'+btn('bdel',id,'✕ Видалити блок')+'</div>':'')+'<div class="eb">'+t('eb')+'</div><h2>'+t('h')+'</h2><p class="lead">'+t('d')+'</p><div class="grid">'+items.map(card).join('')+'</div>'+(token?'<div class="tools">'+btn('badd',id,'+ Додати товар у цей блок')+'</div>':'')+'</div>'}).join('')}
+function blockName(id){var h=document.querySelector('.blk[data-blk="'+id+'"] h2');return h?h.textContent.trim():id}
 function tools(){
  if(!token)return;
  var ul=document.querySelector('#app .feat'),cur=location.hash.slice(1);
@@ -175,11 +186,11 @@ function tools(){
  document.querySelectorAll('#app .card').forEach(function(c){
   var id=(c.getAttribute('href')||location.hash).slice(1),p=P.filter(function(x){return x.id===id})[0];if(!p)return;
   var d=document.createElement('div');d.className='tools';
-  d.innerHTML=btn('open',id,'Відкрити')+btn('sale',id,p.old||p.promo?'Прибрати акцію':'Акція')+btn('hit',id,p.hit?'Не хіт':'Хіт');
+  d.innerHTML=btn('open',id,'Відкрити')+btn('sale',id,p.old||p.promo?'Прибрати акцію':'Акція')+btn('hit',id,p.hit?'Не хіт':'Хіт')+(blockIds().length?btn('move',id,'⇄ Перенести'):'');
   c.appendChild(d);
   var k=document.createElement('div');k.className='tools kill';k.innerHTML=btn('del',id,'✕');c.appendChild(k);
   var box=c.querySelector('.pic');if(box){var h=document.createElement('div');h.className='tools ph';h.innerHTML=btn('photo',id,'📷 Змінити фото');box.appendChild(h)}});
- document.querySelectorAll('#catalog .wrap').forEach(function(w){var d=document.createElement('div');d.className='tools';d.innerHTML=btn('add','','+ Додати товар');w.appendChild(d)})}
+ document.querySelectorAll('#catalog .wrap').forEach(function(w){var d=document.createElement('div');d.className='tools';d.innerHTML=btn('add','','+ Додати товар')+btn('bnew','','+ Додати блок з описом');w.appendChild(d)})}
 function draw(){var y=window.scrollY;build();route(true);window.scrollTo(0,y)}
 function set(id,k,v){(O.p[id]=O.p[id]||{})[k]=v;dirty=true}
 function link(u){u=u.trim();return !u||/^(https:|viber:)/.test(u)?u:'https://'+u.replace(/^http:\/\//,'')}
@@ -190,6 +201,10 @@ document.addEventListener('click',function(e){
  var b=e.target.closest('.tools button');
  if(b){e.preventDefault();var id=b.dataset.id,a=b.dataset.a,p=P.filter(function(x){return x.id===id})[0];
   if(a==='rm'){if(!confirm('Видалити?'))return;[].forEach.call(b.closest('li,tr').querySelectorAll('x-p'),function(x){var k=x.dataset.p.split('|');set(k[0],k[1],'')});draw();return}
+  if(a==='bnew'){var bid='blk-'+Date.now();O.blocks=(O.blocks||[]).concat(bid);set(bid,'eb','Новий розділ');set(bid,'h','Назва блоку');set(bid,'d','Опис блоку');draw();document.querySelector('.blk[data-blk="'+bid+'"]').scrollIntoView();return}
+  if(a==='bdel'){if(!confirm('Видалити блок? Товари з нього повернуться в загальний каталог.'))return;O.del.push(id);dirty=true;draw();return}
+  if(a==='badd'){var nid='new-'+Date.now();O.add.push(nid);set(nid,'blk',id);draw();return}
+  if(a==='move'){var ids=blockIds(),n=prompt('Куди перенести? Впишіть номер:\n0 — загальний каталог\n'+ids.map(function(x,i){return(i+1)+' — '+blockName(x)}).join('\n'));if(n===null||!/^\d+$/.test(n.trim())||+n>ids.length)return;set(id,'blk',+n?ids[n-1]:'');set(id,'hit',0);draw();return}
   if(a==='aadd'){set('about',Object.keys(O.p.about||{}).length,'Новий пункт');draw();return}
   if(a==='adel'){var li=b.closest('li');if(!confirm('Видалити пункт?'))return;if(li.dataset.i!==undefined)set('about',li.dataset.i,'');else{O.t[li.dataset.key]='';dirty=true}draw();return}
   if(a==='spec'){var m=p.s.length;set(id,'s.'+m+'.0','Назва');set(id,'s.'+m+'.1','Значення');draw();return}
