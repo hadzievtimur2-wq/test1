@@ -416,9 +416,9 @@ function blocks(list){return blockIds().map(function(id){
  var D={eb:'Новий розділ',h:'Назва блоку',d:'Опис блоку'};
  function t(k){var v=esc(o[k]||'');return token?E(id,k,v):v.trim()===D[k]?'':v.trim()}
  function w(a,k,z){var v=t(k);return v?a+v+z:''}
- /* відвідувачі не бачать блок, доки в ньому немає товарів */
- if(!token&&!items.length)return '';
- return '<div class="blk" data-blk="'+id+'">'+(token?'<div class="tools">'+btn('bdel',id,'✕ Видалити блок')+'</div>':'')+w('<p class="kicker">','eb','</p>')+w('<h2>','h','</h2>')+w('<p class="lead">','d','</p>')+'<div class="grid">'+items.map(card).join('')+'</div>'+(token?'<div class="tools">'+btn('badd',id,'+ Додати товар у цей блок')+'</div>':'')+'</div>'}).join('')}
+ /* порожній блок показуємо відвідувачам, лише якщо в ньому змінили назву або опис */
+ if(!token&&!items.length&&!t('h')&&!t('d'))return '';
+ return '<div class="blk" data-blk="'+id+'">'+(token?'<div class="tools">'+btn('bdel',id,'✕ Видалити блок')+'</div>':'')+w('<p class="kicker">','eb','</p>')+w('<h2>','h','</h2>')+w('<p class="lead">','d','</p>')+(items.length?'<div class="grid">'+items.map(card).join('')+'</div>':'')+(token?'<div class="tools">'+btn('badd',id,'+ Додати товар у цей блок')+'</div>':'')+'</div>'}).join('')}
 function blockName(id){var h=document.querySelector('.blk[data-blk="'+id+'"] h2');return h?h.textContent.trim():id}
 function tools(){
  if(!token)return;
